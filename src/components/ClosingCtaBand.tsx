@@ -6,35 +6,41 @@ interface ClosingCtaBandProps {
   eyebrow?: string;
   heading?: string;
   description?: string;
+  tone?: 'surface-2' | 'bg';
 }
 
 export function ClosingCtaBand({
   eyebrow = 'Global Business Enquiries',
   heading = 'Start a direct trade conversation',
   description = 'We welcome enquiries from international buyers, importers, and business partners looking to source Indian products.',
+  tone = 'surface-2',
 }: ClosingCtaBandProps) {
   return (
-    <section className="dark-band relative overflow-hidden border-t border-[#22302D] py-20 sm:py-28">
+    <section
+      className={`relative overflow-hidden border-t border-[var(--line)] py-20 sm:py-28 ${
+        tone === 'bg' ? 'bg-[var(--bg)]' : 'bg-[var(--surface-2)]'
+      }`}
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-36 right-[-10%] h-[420px] w-[520px] rounded-full opacity-20 blur-3xl"
+        className="pointer-events-none absolute -top-36 right-[-10%] h-[420px] w-[520px] rounded-full opacity-45 blur-3xl"
         style={{
           background:
-            'radial-gradient(circle, rgba(47,209,160,0.45) 0%, rgba(14,92,74,0.08) 65%, transparent 100%)',
+            'radial-gradient(circle, var(--hero-glow) 0%, transparent 72%)',
         }}
       />
 
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono-tech mb-4 flex items-center gap-2.5 text-[#2FD1A0]">
-              <span className="size-1.5 rounded-full bg-[#F2B552]" aria-hidden="true" />
+            <p className="font-mono-tech mb-4 flex items-center gap-2.5 text-[var(--primary)]">
+              <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
               <span>{eyebrow}</span>
             </p>
-            <h2 className="text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.03em] text-[#F2F4F1]">
+            <h2 className="text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.03em] text-[var(--ink)]">
               {heading}
             </h2>
-            <p className="mt-4 text-base leading-[1.6] text-[#8E9A96] max-w-[56ch]">
+            <p className="mt-4 text-base leading-[1.6] text-[var(--muted)] max-w-[56ch]">
               {description}
             </p>
           </div>
@@ -49,7 +55,7 @@ export function ClosingCtaBand({
               <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
               <span>Enquire on WhatsApp</span>
             </Button>
-            <Button to="/contact-us" variant="dark-outline">
+            <Button to="/contact-us" variant="secondary">
               Open Enquiry Form
             </Button>
           </div>

@@ -78,9 +78,9 @@ export function Button({
     primary:
       'bg-[var(--primary)] text-[var(--primary-ink)] hover:brightness-110',
     secondary:
-      'border border-[var(--line)] bg-transparent text-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]',
+      'border border-[var(--line)] bg-[var(--surface)]/80 text-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]',
     'dark-outline':
-      'border border-[#2A3B37] bg-[#111917] text-[#F2F4F1] hover:border-[#2FD1A0] hover:text-[#2FD1A0]',
+      'border border-[var(--line)] bg-[var(--surface)]/80 text-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]',
   }[variant];
 
   const innerContent = (

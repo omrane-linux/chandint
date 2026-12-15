@@ -53,16 +53,16 @@ export function MarketMap({ compact = false }: MarketMapProps) {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
       {/* Interactive SVG Route Map (Hidden below 640px per responsive design rule) */}
       <div className="hidden sm:block lg:col-span-8">
-        <div className="panel-hairline relative overflow-hidden rounded-[24px] bg-[#111917] p-5 sm:p-7">
+        <div className="panel-hairline relative overflow-hidden rounded-[24px] bg-[var(--surface)] p-5 sm:p-7">
           {/* Top coordinate bar */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#22302D] pb-3.5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3.5">
             <div className="flex items-center gap-2.5">
-              <span className="size-2 rounded-full bg-[#F2B552]" aria-hidden="true" />
-              <span className="font-mono-tech text-[#F2F4F1]">
+              <span className="size-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              <span className="font-mono-tech text-[var(--ink)]">
                 Origin: {WARDHA_MAP_POINT.name}
               </span>
             </div>
-            <span className="font-mono-tech text-[#2FD1A0]" translate="no">
+            <span className="font-mono-tech text-[var(--primary)]" translate="no">
               {WARDHA_MAP_POINT.coordsLabel}
             </span>
           </div>
@@ -84,7 +84,7 @@ export function MarketMap({ compact = false }: MarketMapProps) {
               </desc>
 
               {/* Subtle graticule lines */}
-              <g stroke="#1B2825" strokeWidth="1" strokeDasharray="3 5">
+              <g stroke="var(--map-grid)" strokeWidth="1" strokeDasharray="3 5">
                 {[100, 175, 250, 325, 400].map((y) => (
                   <line key={`lat-${y}`} x1="40" y1={y} x2="960" y2={y} />
                 ))}
@@ -94,7 +94,7 @@ export function MarketMap({ compact = false }: MarketMapProps) {
               </g>
 
               {/* Continental shapes */}
-              <g fill="#16221F" stroke="#263733" strokeWidth="1.15">
+              <g fill="var(--map-land)" stroke="var(--map-land-stroke)" strokeWidth="1.15">
                 {CONTINENT_PATHS.map((d, idx) => (
                   <path key={idx} d={d} />
                 ))}
@@ -109,7 +109,7 @@ export function MarketMap({ compact = false }: MarketMapProps) {
                     <path
                       d={d}
                       fill="none"
-                      stroke={isSelected ? '#F2B552' : '#2FD1A0'}
+                      stroke={isSelected ? 'var(--map-highlight)' : 'var(--map-route)'}
                       strokeOpacity={isSelected ? 0.92 : 0.28}
                       strokeWidth={isSelected ? 2.2 : 1.25}
                       strokeDasharray={isSelected ? undefined : '4 5'}
@@ -118,7 +118,7 @@ export function MarketMap({ compact = false }: MarketMapProps) {
                       <m.path
                         d={d}
                         fill="none"
-                        stroke="#F2B552"
+                        stroke="var(--map-highlight)"
                         strokeWidth={2.4}
                         strokeLinecap="round"
                         initial={{ pathLength: 0, opacity: 0.4 }}
@@ -139,22 +139,22 @@ export function MarketMap({ compact = false }: MarketMapProps) {
                   cx={WARDHA_MAP_POINT.x}
                   cy={WARDHA_MAP_POINT.y}
                   r="11"
-                  fill="#F2B552"
-                  fillOpacity="0.18"
+                  fill="var(--map-highlight)"
+                  fillOpacity="0.2"
                 />
                 <circle
                   cx={WARDHA_MAP_POINT.x}
                   cy={WARDHA_MAP_POINT.y}
                   r="4.5"
-                  fill="#F2B552"
-                  stroke="#0A0F0E"
+                  fill="var(--map-highlight)"
+                  stroke="var(--surface)"
                   strokeWidth="1.5"
                 />
                 <text
                   x={WARDHA_MAP_POINT.x - 10}
                   y={WARDHA_MAP_POINT.y + 19}
                   textAnchor="end"
-                  fill="#F2B552"
+                  fill="var(--accent-text)"
                   fontSize="10"
                   fontFamily="Geist Mono Variable, monospace"
                   letterSpacing="0.08em"
@@ -177,15 +177,15 @@ export function MarketMap({ compact = false }: MarketMapProps) {
                       cx={market.x}
                       cy={market.y}
                       r={isSelected ? 11 : 7}
-                      fill={isSelected ? '#F2B552' : '#2FD1A0'}
-                      fillOpacity={isSelected ? 0.25 : 0.14}
+                      fill={isSelected ? 'var(--map-highlight)' : 'var(--map-route)'}
+                      fillOpacity={isSelected ? 0.24 : 0.16}
                     />
                     <circle
                       cx={market.x}
                       cy={market.y}
                       r={isSelected ? 5 : 3.8}
-                      fill={isSelected ? '#F2B552' : '#2FD1A0'}
-                      stroke="#0A0F0E"
+                      fill={isSelected ? 'var(--map-highlight)' : 'var(--map-route)'}
+                      stroke="var(--surface)"
                       strokeWidth="1.4"
                     />
                     {isSelected && (
@@ -193,7 +193,7 @@ export function MarketMap({ compact = false }: MarketMapProps) {
                         x={market.x}
                         y={market.y - 14}
                         textAnchor="middle"
-                        fill="#F2F4F1"
+                        fill="var(--ink)"
                         fontSize="11"
                         fontFamily="Geist Variable, sans-serif"
                         fontWeight="500"
@@ -208,16 +208,16 @@ export function MarketMap({ compact = false }: MarketMapProps) {
           </div>
 
           {/* Active Corridor Readout */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#22302D] pt-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-4">
             <div>
-              <p className="font-mono-tech text-[#8E9A96]">Selected Corridor</p>
-              <p className="mt-0.5 text-lg font-medium text-[#F2F4F1]">
+              <p className="font-mono-tech text-[var(--muted)]">Selected Corridor</p>
+              <p className="mt-0.5 text-lg font-medium text-[var(--ink)]">
                 Wardha, India to {activeMarket.name}
               </p>
             </div>
             <div className="text-left sm:text-right">
-              <p className="font-mono-tech text-[#F2B552]">{activeMarket.hub}</p>
-              <p className="font-mono-tech mt-0.5 text-[#8E9A96]" translate="no">
+              <p className="font-mono-tech text-[var(--accent-text)]">{activeMarket.hub}</p>
+              <p className="font-mono-tech mt-0.5 text-[var(--muted)]" translate="no">
                 {activeMarket.coordsLabel}
               </p>
             </div>
@@ -227,15 +227,15 @@ export function MarketMap({ compact = false }: MarketMapProps) {
 
       {/* Synced Accessible Target Markets Directory (always visible, serves as full fallback < 640px) */}
       <div className="lg:col-span-4">
-        <div className="panel-hairline rounded-[24px] bg-[#111917] p-5 sm:p-6">
-          <div className="mb-4 flex items-center justify-between border-b border-[#22302D] pb-3.5">
-            <span className="font-mono-tech text-[#2FD1A0]">
+        <div className="panel-hairline rounded-[24px] bg-[var(--surface)] p-5 sm:p-6">
+          <div className="mb-4 flex items-center justify-between border-b border-[var(--line)] pb-3.5">
+            <span className="font-mono-tech text-[var(--primary)]">
               Target Markets ({EXPORT_MARKETS.length})
             </span>
-            <span className="font-mono-tech text-[#8E9A96]">Developing</span>
+            <span className="font-mono-tech text-[var(--muted)]">Developing</span>
           </div>
 
-          <ul className="divide-y divide-[#1D2A27]" aria-label="Target export markets">
+          <ul className="divide-y divide-[var(--line)]/60" aria-label="Target export markets">
             {EXPORT_MARKETS.map((market, index) => {
               const isSelected = market.id === activeId;
               return (
@@ -248,19 +248,19 @@ export function MarketMap({ compact = false }: MarketMapProps) {
                     aria-pressed={isSelected}
                     className={`flex w-full min-h-12 items-center justify-between gap-3 py-3 px-2.5 text-left rounded-[10px] transition-colors duration-150 ${
                       isSelected
-                        ? 'bg-[#18211F] text-[#F2F4F1]'
-                        : 'text-[#C8D0CD] hover:bg-[#18211F]/60 hover:text-[#F2F4F1]'
+                        ? 'bg-[var(--surface-2)] text-[var(--ink)]'
+                        : 'text-[var(--muted)] hover:bg-[var(--surface-2)]/60 hover:text-[var(--ink)]'
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="text-[0.9375rem] font-medium truncate">
-                        <span className="font-mono-tech mr-2.5 text-[#8E9A96]">
+                      <p className="text-[0.9375rem] font-medium truncate text-[var(--ink)]">
+                        <span className="font-mono-tech mr-2.5 text-[var(--muted)]">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         {market.name}
                       </p>
                       {!compact && (
-                        <p className="mt-0.5 pl-7 text-xs text-[#8E9A96]">
+                        <p className="mt-0.5 pl-7 text-xs text-[var(--muted)]">
                           {market.region} · {market.hub}
                         </p>
                       )}
@@ -268,7 +268,7 @@ export function MarketMap({ compact = false }: MarketMapProps) {
                     <span
                       aria-hidden="true"
                       className={`size-2 shrink-0 rounded-full transition-colors ${
-                        isSelected ? 'bg-[#F2B552]' : 'bg-[#2FD1A0]/40'
+                        isSelected ? 'bg-[var(--accent)]' : 'bg-[var(--primary)]/40'
                       }`}
                     />
                   </button>
@@ -277,7 +277,7 @@ export function MarketMap({ compact = false }: MarketMapProps) {
             })}
           </ul>
 
-          <p className="mt-4 border-t border-[#22302D] pt-4 text-xs leading-relaxed text-[#8E9A96]">
+          <p className="mt-4 border-t border-[var(--line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
             Chandan International is actively exploring buyer relationships across these target
             markets and welcomes trade enquiries worldwide.
           </p>

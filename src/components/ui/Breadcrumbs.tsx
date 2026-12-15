@@ -8,10 +8,9 @@ interface Crumb {
 
 interface BreadcrumbsProps {
   items: readonly Crumb[];
-  dark?: boolean;
 }
 
-export function Breadcrumbs({ items, dark = false }: BreadcrumbsProps) {
+export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
       <ol className="flex flex-wrap items-center gap-2 font-mono-tech">
@@ -20,10 +19,7 @@ export function Breadcrumbs({ items, dark = false }: BreadcrumbsProps) {
           return (
             <Fragment key={item.label}>
               {idx > 0 && (
-                <li
-                  aria-hidden="true"
-                  className={dark ? 'text-[#5A6663]' : 'text-[var(--muted)]'}
-                >
+                <li aria-hidden="true" className="text-[var(--muted)]">
                   /
                 </li>
               )}
@@ -31,18 +27,15 @@ export function Breadcrumbs({ items, dark = false }: BreadcrumbsProps) {
                 {isLast || !item.to ? (
                   <span
                     aria-current={isLast ? 'page' : undefined}
-                    className={dark ? 'text-[#2FD1A0]' : 'text-[var(--primary)]'}
+                    className="text-[var(--primary)]"
                   >
                     {item.label}
                   </span>
                 ) : (
                   <Link
                     to={item.to}
-                    className={`transition-colors hover:underline underline-offset-4 ${
-                      dark
-                        ? 'text-[#8E9A96] hover:text-[#F2F4F1]'
-                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                    }`}
+                    viewTransition
+                    className="text-[var(--muted)] transition-colors hover:text-[var(--ink)] hover:underline underline-offset-4"
                   >
                     {item.label}
                   </Link>

@@ -7,47 +7,48 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="dark-band border-t border-[#22302D] pt-20 pb-12 sm:pt-28">
+    <footer className="border-t border-[var(--line)] bg-[var(--surface)] pt-20 pb-12 sm:pt-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         {/* Oversized contact email & direct trade desk */}
-        <div className="border-b border-[#22302D] pb-14">
-          <p className="font-mono-tech mb-4 text-[#2FD1A0]">
+        <div className="border-b border-[var(--line)] pb-14">
+          <p className="font-mono-tech mb-4 text-[var(--primary)]">
             Direct Buyer Desk · {SITE_CONFIG.shortTagline}
           </p>
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="group inline-flex max-w-full flex-wrap items-center gap-3 text-[clamp(1.05rem,3.1vw,2.6rem)] font-medium tracking-[-0.03em] text-[#F2F4F1] transition-colors hover:text-[#2FD1A0] break-all sm:break-normal"
+            className="group inline-flex max-w-full flex-wrap items-center gap-3 text-[clamp(1.05rem,3.1vw,2.6rem)] font-medium tracking-[-0.03em] text-[var(--ink)] transition-colors hover:text-[var(--primary)] break-all sm:break-normal"
           >
             <span>{SITE_CONFIG.email}</span>
             <ArrowUpRight
               aria-hidden="true"
-              className="size-6 shrink-0 text-[#F2B552] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+              className="size-6 shrink-0 text-[var(--accent-text)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
               strokeWidth={1.75}
             />
           </a>
         </div>
 
         {/* Hairline Columns */}
-        <div className="grid grid-cols-1 gap-10 border-b border-[#22302D] py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 border-b border-[var(--line)] py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <p className="font-mono-tech text-[#8E9A96]">Headquarters</p>
-            <p className="text-base text-[#F2F4F1]">{SITE_CONFIG.location}</p>
-            <p className="font-mono-tech text-[#8E9A96]" translate="no">
+            <p className="font-mono-tech text-[var(--muted)]">Headquarters</p>
+            <p className="text-base text-[var(--ink)]">{SITE_CONFIG.location}</p>
+            <p className="font-mono-tech text-[var(--muted)]" translate="no">
               {SITE_CONFIG.coordinates.label}
             </p>
-            <p className="text-sm text-[#8E9A96]">
-              Founder: <span className="text-[#F2F4F1]">{SITE_CONFIG.founder}</span>
+            <p className="text-sm text-[var(--muted)]">
+              Founder: <span className="text-[var(--ink)]">{SITE_CONFIG.founder}</span>
             </p>
           </div>
 
           <div>
-            <p className="font-mono-tech mb-4 text-[#8E9A96]">Navigation</p>
+            <p className="font-mono-tech mb-4 text-[var(--muted)]">Navigation</p>
             <ul className="space-y-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="inline-flex min-h-9 items-center text-sm text-[#C8D0CD] transition-colors hover:text-[#2FD1A0]"
+                    viewTransition
+                    className="inline-flex min-h-9 items-center text-sm text-[var(--muted)] transition-colors hover:text-[var(--primary)]"
                   >
                     {item.label}
                   </Link>
@@ -57,8 +58,8 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="font-mono-tech mb-4 text-[#8E9A96]">Target Markets</p>
-            <ul className="space-y-2 text-sm text-[#C8D0CD]">
+            <p className="font-mono-tech mb-4 text-[var(--muted)]">Target Markets</p>
+            <ul className="space-y-2 text-sm text-[var(--muted)]">
               {EXPORT_MARKETS.map((market) => (
                 <li key={market.id}>{market.name}</li>
               ))}
@@ -66,22 +67,23 @@ export function Footer() {
           </div>
 
           <div className="space-y-4">
-            <p className="font-mono-tech text-[#8E9A96]">Direct Channels</p>
+            <p className="font-mono-tech text-[var(--muted)]">Direct Channels</p>
             <div className="space-y-2">
               <a
                 href={SITE_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center justify-between gap-3 rounded-[11px] border border-[#22302D] bg-[#111917] px-4 py-2.5 text-sm font-medium text-[#F2F4F1] transition-colors hover:border-[#2FD1A0]"
+                className="flex min-h-11 items-center justify-between gap-3 rounded-[11px] border border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--primary)]"
               >
                 <span className="whitespace-nowrap">WhatsApp</span>
-                <span className="tabular-nums-tech whitespace-nowrap text-[#2FD1A0]">
+                <span className="tabular-nums-tech whitespace-nowrap text-[var(--primary)]">
                   {SITE_CONFIG.phoneDisplay}
                 </span>
               </a>
               <Link
                 to="/contact-us"
-                className="flex min-h-11 items-center justify-between rounded-[11px] border border-[#22302D] px-4 py-2.5 text-sm font-medium text-[#C8D0CD] transition-colors hover:border-[#F2B552] hover:text-[#F2F4F1]"
+                viewTransition
+                className="flex min-h-11 items-center justify-between rounded-[11px] border border-[var(--line)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
               >
                 <span>Send Trade Enquiry</span>
                 <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
@@ -94,13 +96,13 @@ export function Footer() {
         <div className="pt-10">
           <p
             translate="no"
-            className="text-[clamp(1.85rem,6.8vw,6rem)] leading-[0.95] font-medium tracking-[-0.04em] text-[#F2F4F1]/90 select-none"
+            className="text-[clamp(1.85rem,6.8vw,6rem)] leading-[0.95] font-medium tracking-[-0.04em] text-[var(--ink)]/90 select-none"
           >
             CHANDAN INTERNATIONAL
           </p>
-          <div className="mt-6 flex flex-col gap-3 text-xs text-[#8E9A96] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
             <p>© {year} Chandan International. All Rights Reserved.</p>
-            <p className="font-mono-tech text-[#8E9A96]">{SITE_CONFIG.positioning}</p>
+            <p className="font-mono-tech text-[var(--muted)]">{SITE_CONFIG.positioning}</p>
           </div>
         </div>
       </div>

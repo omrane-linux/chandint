@@ -12,18 +12,17 @@
   --primary: #0E5C4A;
   --primary-ink: #FFFFFF;
   --accent: #E8A33D;
+  --accent-text: #945605;
   --accent-ink: #0B1412;
 
-  /* Persistent dark-band surface tokens for hero & key showcase sections */
-  --dark-bg: #0A0F0E;
-  --dark-surface: #111917;
-  --dark-surface-2: #18211F;
-  --dark-ink: #F2F4F1;
-  --dark-muted: #8E9A96;
-  --dark-line: #22302D;
-  --dark-primary: #2FD1A0;
-  --dark-primary-ink: #0A0F0E;
-  --dark-accent: #F2B552;
+  /* Theme-aware map & glow tokens */
+  --map-grid: #E6E3DC;
+  --map-land: #EAE7DF;
+  --map-land-stroke: #CFCAC0;
+  --map-route: #0E5C4A;
+  --map-highlight: #B86B09;
+  --hero-glow: rgba(14, 92, 74, 0.14);
+  --spot-glow: rgba(14, 92, 74, 0.08);
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -38,7 +37,16 @@
   --primary: #2FD1A0;
   --primary-ink: #0A0F0E;
   --accent: #F2B552;
+  --accent-text: #F2B552;
   --accent-ink: #0A0F0E;
+
+  --map-grid: #1B2825;
+  --map-land: #16221F;
+  --map-land-stroke: #263733;
+  --map-route: #2FD1A0;
+  --map-highlight: #F2B552;
+  --hero-glow: rgba(47, 209, 160, 0.34);
+  --spot-glow: rgba(47, 209, 160, 0.14);
 }
 
 @layer base {
@@ -114,21 +122,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Dark anchor band used on Hero, Interactive Route Map, and Closing CTA */
-.dark-band {
-  --bg: var(--dark-bg);
-  --surface: var(--dark-surface);
-  --surface-2: var(--dark-surface-2);
-  --ink: var(--dark-ink);
-  --muted: var(--dark-muted);
-  --line: var(--dark-line);
-  --primary: var(--dark-primary);
-  --primary-ink: var(--dark-primary-ink);
-  --accent: var(--dark-accent);
-  background-color: var(--bg);
-  color: var(--ink);
-}
-
 /* 2.5% subtle grain texture overlay isolated on fixed pointer-events-none layer */
 .noise-overlay {
   position: fixed;
@@ -142,11 +135,10 @@
 /* Hairline inner highlight for bento & architectural panels */
 .panel-hairline {
   border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-.dark-band .panel-hairline {
-  border: 1px solid var(--dark-line);
+.dark .panel-hairline {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 

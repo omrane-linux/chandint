@@ -43,31 +43,31 @@ export function HomePage() {
         schemas={[organizationJsonLd(), websiteJsonLd()]}
       />
 
-      {/* 1. Dark-first Asymmetric Hero */}
-      <section className="dark-band relative min-h-[100dvh] flex flex-col justify-between overflow-hidden pt-28 pb-12 sm:pt-36 sm:pb-16">
+      {/* 1. Asymmetric Hero */}
+      <section className="relative min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[var(--bg)] pt-28 pb-12 sm:pt-36 sm:pb-16">
         <div className="pointer-events-none absolute inset-0">
           <DotGrid />
           <div
             aria-hidden="true"
-            className="absolute -top-24 left-1/4 h-[520px] w-[620px] rounded-full opacity-22 blur-3xl"
+            className="absolute -top-24 left-1/4 h-[520px] w-[620px] rounded-full opacity-55 blur-3xl"
             style={{
               background:
-                'radial-gradient(circle, rgba(47,209,160,0.34) 0%, rgba(14,92,74,0.08) 60%, transparent 100%)',
+                'radial-gradient(circle, var(--hero-glow) 0%, transparent 72%)',
             }}
           />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8">
           {/* Telemetry eyebrow */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#22302D] pb-5">
-            <p className="font-mono-tech flex items-center gap-2.5 text-[#2FD1A0]">
-              <span className="size-1.5 rounded-full bg-[#F2B552]" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
+            <p className="font-mono-tech flex items-center gap-2.5 text-[var(--primary)]">
+              <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
               <span>{SITE_CONFIG.shortTagline}</span>
             </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 font-mono-tech text-[#8E9A96]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 font-mono-tech text-[var(--muted)]">
               <span translate="no">{SITE_CONFIG.coordinates.label}</span>
               <span>
-                Wardha IST <strong className="font-medium text-[#F2F4F1]">{wardhaTime}</strong>
+                Wardha IST <strong className="font-medium text-[var(--ink)]">{wardhaTime}</strong>
               </span>
             </div>
           </div>
@@ -77,7 +77,7 @@ export function HomePage() {
             <div className="lg:col-span-8">
               <SplitText
                 as="h1"
-                className="text-[clamp(2.65rem,7.8vw,6.85rem)] leading-[0.96] font-medium tracking-[-0.035em] text-[#F2F4F1]"
+                className="text-[clamp(2.65rem,7.8vw,6.85rem)] leading-[0.96] font-medium tracking-[-0.035em] text-[var(--ink)]"
                 segments={[
                   { text: 'Connecting Indian' },
                   { text: 'products', italic: true },
@@ -92,7 +92,7 @@ export function HomePage() {
               transition={{ duration: 0.7, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-4 lg:pb-2"
             >
-              <p className="text-[1.0625rem] leading-[1.6] text-[#C8D0CD] max-w-[44ch]">
+              <p className="text-[1.0625rem] leading-[1.6] text-[var(--muted)] max-w-[44ch]">
                 India-based import and export partner in Wardha, Maharashtra, connecting Indian
                 suppliers with international buyers.
               </p>
@@ -108,7 +108,7 @@ export function HomePage() {
                   <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
                   <span>Enquire on WhatsApp</span>
                 </Button>
-                <Button to="/our-products" variant="dark-outline">
+                <Button to="/our-products" variant="secondary">
                   View products
                 </Button>
               </div>
@@ -118,15 +118,15 @@ export function HomePage() {
 
         {/* Architectural Trade Axis Bar */}
         <div className="relative z-10 mx-auto mt-14 w-full max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-[#22302D] bg-[#22302D] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
             {HERO_CORRIDOR_ITEMS.map((item) => (
-              <div key={item.code} className="bg-[#111917]/92 p-5 sm:p-6">
+              <div key={item.code} className="bg-[var(--surface)]/94 p-5 sm:p-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-[#2FD1A0]">{item.code}</span>
-                  <span className="size-1.5 rounded-full bg-[#22302D]" aria-hidden="true" />
+                  <span className="font-mono-tech text-[var(--primary)]">{item.code}</span>
+                  <span className="size-1.5 rounded-full bg-[var(--line)]" aria-hidden="true" />
                 </div>
-                <p className="mt-4 text-base font-medium text-[#F2F4F1]">{item.label}</p>
-                <p className="mt-1 text-xs text-[#8E9A96]">{item.detail}</p>
+                <p className="mt-4 text-base font-medium text-[var(--ink)]">{item.label}</p>
+                <p className="mt-1 text-xs text-[var(--muted)]">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -138,8 +138,8 @@ export function HomePage() {
         <ScrollVelocity items={MARQUEE_ITEMS} />
       </div>
 
-      {/* 3. Short Intro (Light Editorial Split) */}
-      <section className="py-20 sm:py-32">
+      {/* 3. Short Intro */}
+      <section className="bg-[var(--bg)] py-20 sm:py-32">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
@@ -171,6 +171,7 @@ export function HomePage() {
                 </Button>
                 <Link
                   to="/how-to-order"
+                  viewTransition
                   className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--primary)] underline underline-offset-4 hover:opacity-80"
                 >
                   Review the 5-step ordering process
@@ -206,7 +207,7 @@ export function HomePage() {
       </section>
 
       {/* 5. Product Portfolio Teaser */}
-      <section className="py-20 sm:py-32">
+      <section className="border-t border-[var(--line)] bg-[var(--bg)] py-20 sm:py-32">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -223,12 +224,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. Export Markets Teaser (Dark Key Section) */}
-      <section className="dark-band border-t border-[#22302D] py-20 sm:py-32">
+      {/* 6. Export Markets Teaser */}
+      <section className="border-t border-[var(--line)] bg-[var(--surface-2)] py-20 sm:py-32">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              dark
               eyebrow="Export Markets"
               title={
                 <>
@@ -238,7 +238,7 @@ export function HomePage() {
               }
               description="We are developing buyer relationships across North America, Europe, the Middle East, South Asia, and Southeast Asia while welcoming enquiries worldwide."
             />
-            <Button to="/export-markets" variant="dark-outline" className="self-start sm:self-end">
+            <Button to="/export-markets" variant="secondary" className="self-start sm:self-end">
               Explore Market Map
             </Button>
           </div>
@@ -248,7 +248,7 @@ export function HomePage() {
       </section>
 
       {/* 7. Closing CTA Band */}
-      <ClosingCtaBand />
+      <ClosingCtaBand tone="bg" />
     </>
   );
 }

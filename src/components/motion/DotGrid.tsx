@@ -8,7 +8,7 @@ interface DotGridProps {
 /**
  * React-Bits #2: DotGrid
  * Subtle coordinate matrix rendered on a single canvas in the Hero background.
- * Interactive pointer ripple runs only on fine pointers with reduced motion off.
+ * Reacts cleanly to light/dark theme switches and fine-pointer proximity.
  */
 export function DotGrid({ className = '' }: DotGridProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -27,6 +27,7 @@ export function DotGrid({ className = '' }: DotGridProps) {
     let rafId = 0;
     let width = 0;
     let height = 0;
+    let isDark = document.documentElement.classList.contains('dark');
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -43,13 +44,15 @@ export function DotGrid({ className = '' }: DotGridProps) {
       const cols = Math.ceil(width / gap);
       const rows = Math.ceil(height / gap);
       const radiusInfluence = 140;
+      const rgb = isDark ? '47, 209, 160' : '14, 92, 74';
+      const baseAlpha = isDark ? 0.22 : 0.16;
 
       for (let r = 0; r <= rows; r++) {
         for (let c = 0; c <= cols; c++) {
           const x = c * gap + 16;
           const y = r * gap + 16;
           let radius = 1.05;
-          let alpha = 0.22;
+          let alpha = baseAlpha;
 
           if (!reduced && isFinePointer && pointer.active) {
             const dx = pointer.x - x;
@@ -58,11 +61,11 @@ export function DotGrid({ className = '' }: DotGridProps) {
             if (dist < radiusInfluence) {
               const t = 1 - dist / radiusInfluence;
               radius = 1.05 + t * 1.65;
-              alpha = 0.22 + t * 0.45;
+              alpha = baseAlpha + t * (isDark ? 0.45 : 0.35);
             }
           }
 
-          ctx.fillStyle = `rgba(47, 209, 160, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
           ctx.fill();
@@ -91,6 +94,18 @@ export function DotGrid({ className = '' }: DotGridProps) {
       scheduleDraw();
     };
 
+    const themeObserver = new MutationObserver(() => {
+      const nextDark = document.documentElement.classList.contains('dark');
+      if (nextDark !== isDark) {
+        isDark = nextDark;
+        scheduleDraw();
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
     resize();
     window.addEventListener('resize', resize, { passive: true });
     if (!reduced && isFinePointer) {
@@ -100,6 +115,7 @@ export function DotGrid({ className = '' }: DotGridProps) {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      themeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerleave', onPointerLeave);
@@ -110,7 +126,7 @@ export function DotGrid({ className = '' }: DotGridProps) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`pointer-events-none block h-full w-full opacity-55 ${className}`}
+      className={`pointer-events-none block h-full w-full opacity-60 ${className}`}
     />
   );
 }

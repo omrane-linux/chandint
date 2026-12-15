@@ -86,23 +86,23 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
 
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none">
         <div
-          className={`pointer-events-auto mx-auto flex max-w-[1220px] items-center justify-between gap-2 rounded-full border px-3 py-1.5 transition-[background-color,border-color,box-shadow] duration-300 ${
+          className={`pointer-events-auto mx-auto flex max-w-[1220px] items-center justify-between gap-2 rounded-full border border-[var(--line)] px-3 py-1.5 text-[var(--ink)] transition-[background-color,border-color,box-shadow] duration-300 ${
             scrolled
-              ? 'border-[var(--dark-line)] bg-[#0A0F0E]/95 text-[#F2F4F1] backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.22)]'
-              : 'border-white/12 bg-[#0A0F0E]/76 text-[#F2F4F1] backdrop-blur-sm'
+              ? 'bg-[var(--surface)]/95 backdrop-blur-md shadow-[0_8px_30px_rgba(11,20,18,0.10)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.28)]'
+              : 'bg-[var(--surface)]/85 backdrop-blur-sm shadow-[0_2px_12px_rgba(11,20,18,0.04)]'
           }`}
         >
           {/* Wordmark */}
           <Link
             to="/"
             viewTransition
-            className="inline-flex min-h-11 items-center gap-2.5 rounded-full px-2.5 text-sm font-medium tracking-[-0.02em] text-[#F2F4F1] whitespace-nowrap"
+            className="inline-flex min-h-11 items-center gap-2.5 rounded-full px-2.5 text-sm font-medium tracking-[-0.02em] text-[var(--ink)] whitespace-nowrap"
           >
             <span
               aria-hidden="true"
-              className="grid size-6 shrink-0 place-items-center rounded-full border border-[#2FD1A0]/40 bg-[#111917]"
+              className="grid size-6 shrink-0 place-items-center rounded-full border border-[var(--primary)]/40 bg-[var(--surface-2)]"
             >
-              <span className="size-2 rounded-full bg-[#2FD1A0]" />
+              <span className="size-2 rounded-full bg-[var(--primary)]" />
             </span>
             <span translate="no">Chandan International</span>
           </Link>
@@ -117,8 +117,8 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
                 className={({ isActive }) =>
                   `inline-flex min-h-11 items-center rounded-full px-3 text-[0.8125rem] font-medium whitespace-nowrap transition-colors duration-200 ${
                     isActive
-                      ? 'bg-white/12 text-[#2FD1A0]'
-                      : 'text-[#C8D0CD] hover:text-[#F2F4F1] hover:bg-white/6'
+                      ? 'bg-[var(--surface-2)] text-[var(--primary)]'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]/70'
                   }`
                 }
               >
@@ -134,7 +134,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               onClick={onToggleTheme}
               aria-label={themeLabel}
               title={themeLabel}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 text-[#C8D0CD] transition-colors hover:border-[#2FD1A0]/50 hover:text-[#F2F4F1]"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--bg)]/60 text-[var(--muted)] transition-colors hover:border-[var(--primary)] hover:text-[var(--ink)]"
             >
               <ThemeIcon aria-hidden="true" className="size-4" strokeWidth={1.75} />
             </button>
@@ -143,7 +143,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               href={SITE_CONFIG.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2FD1A0] px-4 text-[0.8125rem] font-medium text-[#0A0F0E] whitespace-nowrap transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
+              className="hidden sm:inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--primary)] px-4 text-[0.8125rem] font-medium text-[var(--primary-ink)] whitespace-nowrap transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98]"
             >
               <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
               <span>WhatsApp</span>
@@ -156,7 +156,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
-              className="inline-flex size-11 items-center justify-center rounded-full border border-white/14 text-[#F2F4F1] lg:hidden hover:border-[#2FD1A0]/60"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-[var(--line)] text-[var(--ink)] lg:hidden hover:border-[var(--primary)]"
             >
               <Menu aria-hidden="true" className="size-5" strokeWidth={1.75} />
             </button>
@@ -177,15 +177,15 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto overscroll-contain bg-[#0A0F0E] px-6 py-6 text-[#F2F4F1] lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto overscroll-contain bg-[var(--bg)] px-6 py-6 text-[var(--ink)] lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-[#22302D] pb-4">
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
               <Link
                 to="/"
                 onClick={() => setDrawerOpen(false)}
                 className="inline-flex min-h-11 items-center gap-2.5 text-base font-medium"
               >
-                <span className="size-2.5 rounded-full bg-[#2FD1A0]" aria-hidden="true" />
+                <span className="size-2.5 rounded-full bg-[var(--primary)]" aria-hidden="true" />
                 <span translate="no">Chandan International</span>
               </Link>
               <button
@@ -193,7 +193,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex size-11 items-center justify-center rounded-full border border-[#22302D] text-[#F2F4F1]"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-[var(--line)] text-[var(--ink)]"
               >
                 <X aria-hidden="true" className="size-5" strokeWidth={1.75} />
               </button>
@@ -206,21 +206,21 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
                   to={item.to}
                   onClick={() => setDrawerOpen(false)}
                   className={({ isActive }) =>
-                    `flex min-h-12 items-center justify-between border-b border-[#18211F] py-3 text-xl font-medium tracking-[-0.02em] transition-colors ${
-                      isActive ? 'text-[#2FD1A0]' : 'text-[#F2F4F1] hover:text-[#2FD1A0]'
+                    `flex min-h-12 items-center justify-between border-b border-[var(--line)] py-3 text-xl font-medium tracking-[-0.02em] transition-colors ${
+                      isActive ? 'text-[var(--primary)]' : 'text-[var(--ink)] hover:text-[var(--primary)]'
                     }`
                   }
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono-tech text-[#8E9A96]">
+                  <span className="font-mono-tech text-[var(--muted)]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </NavLink>
               ))}
             </nav>
 
-            <div className="space-y-4 border-t border-[#22302D] pt-6">
-              <p className="font-mono-tech text-[#8E9A96]">
+            <div className="space-y-4 border-t border-[var(--line)] pt-6">
+              <p className="font-mono-tech text-[var(--muted)]">
                 {SITE_CONFIG.location} · {SITE_CONFIG.coordinates.label}
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -228,14 +228,14 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
                   href={SITE_CONFIG.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[11px] bg-[#2FD1A0] px-5 py-3 text-sm font-medium text-[#0A0F0E]"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[11px] bg-[var(--primary)] px-5 py-3 text-sm font-medium text-[var(--primary-ink)]"
                 >
                   <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
                   <span>WhatsApp {SITE_CONFIG.phoneDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[11px] border border-[#22302D] px-5 py-3 text-sm font-medium text-[#F2F4F1]"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[11px] border border-[var(--line)] px-5 py-3 text-sm font-medium text-[var(--ink)]"
                 >
                   {SITE_CONFIG.email}
                 </a>
@@ -252,9 +252,9 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Enquire on WhatsApp"
-          className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#2FD1A0]/40 bg-[#0E5C4A] px-4 py-3 text-sm font-medium text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-transform active:scale-[0.97]"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--primary)] px-4 py-3 text-sm font-medium text-[var(--primary-ink)] shadow-[0_10px_28px_rgba(0,0,0,0.22)] transition-transform active:scale-[0.97]"
         >
-          <MessageCircle aria-hidden="true" className="size-4 text-[#2FD1A0]" strokeWidth={1.75} />
+          <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
           <span>WhatsApp</span>
         </a>
       </div>

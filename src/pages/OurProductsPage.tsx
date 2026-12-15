@@ -22,22 +22,19 @@ export function OurProductsPage() {
         ]}
       />
 
-      <section className="dark-band pt-32 pb-16 sm:pt-40 sm:pb-24">
+      <section className="border-b border-[var(--line)] bg-[var(--surface-2)] pt-32 pb-16 sm:pt-40 sm:pb-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <Breadcrumbs
-            dark
-            items={[{ label: 'Home', to: '/' }, { label: 'Our Products' }]}
-          />
+          <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Our Products' }]} />
           <SplitText
             as="h1"
-            className="text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] font-medium tracking-[-0.035em] text-[#F2F4F1] max-w-[18ch]"
+            className="text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] font-medium tracking-[-0.035em] text-[var(--ink)] max-w-[18ch]"
             segments={[
               { text: 'Connecting quality' },
               { text: 'Indian', italic: true },
               { text: 'products to global markets' },
             ]}
           />
-          <p className="mt-6 text-lg leading-[1.6] text-[#8E9A96] max-w-[60ch]">
+          <p className="mt-6 text-lg leading-[1.6] text-[var(--muted)] max-w-[60ch]">
             Chandan International is currently developing its product portfolio for international
             markets, focusing on product selection, supplier sourcing, quality standards, and export
             documentation.
@@ -45,7 +42,7 @@ export function OurProductsPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="bg-[var(--bg)] py-16 sm:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <ProductGrid />
         </div>

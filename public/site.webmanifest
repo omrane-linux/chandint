@@ -4,8 +4,8 @@
   "description": "Import, Export & Global Trade from Wardha, Maharashtra, India.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A0F0E",
-  "theme_color": "#0A0F0E",
+  "background_color": "#F7F6F3",
+  "theme_color": "#F7F6F3",
   "icons": [
     {
       "src": "/favicon.svg",

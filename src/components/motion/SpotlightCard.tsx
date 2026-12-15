@@ -4,18 +4,13 @@ import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreferen
 interface SpotlightCardProps {
   children: ReactNode;
   className?: string;
-  darkSurface?: boolean;
 }
 
 /**
  * React-Bits #4: SpotlightCard
  * Hairline bento container with a subtle pointer-tracking radial sheen (no React re-renders).
  */
-export function SpotlightCard({
-  children,
-  className = '',
-  darkSurface = false,
-}: SpotlightCardProps) {
+export function SpotlightCard({ children, className = '' }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const reduced = useReducedMotionPreference();
 
@@ -32,10 +27,6 @@ export function SpotlightCard({
     cardRef.current.style.setProperty('--spot-opacity', '0');
   };
 
-  const glowColor = darkSurface
-    ? 'rgba(47, 209, 160, 0.14)'
-    : 'rgba(14, 92, 74, 0.08)';
-
   return (
     <div
       ref={cardRef}
@@ -48,7 +39,8 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: 'var(--spot-opacity, 0)',
-          background: `radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${glowColor}, transparent 72%)`,
+          background:
+            'radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-glow), transparent 72%)',
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

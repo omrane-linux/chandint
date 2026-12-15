@@ -9,7 +9,7 @@
       content="Chandan International connects Indian products to global markets from Wardha, Maharashtra, India. Send trade and sourcing enquiries via WhatsApp or email."
     />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#0A0F0E" />
+    <meta name="theme-color" content="#F7F6F3" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
@@ -25,8 +25,7 @@
       (function () {
         try {
           var stored = localStorage.getItem('chandan-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+          var theme = stored === 'dark' ? 'dark' : 'light';
           var root = document.documentElement;
           root.classList.toggle('dark', theme === 'dark');
           root.style.colorScheme = theme;
