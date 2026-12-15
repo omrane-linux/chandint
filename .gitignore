@@ -15,5 +15,6 @@ dist-ssr/
 Thumbs.db
 *.log
 *.tsbuildinfo
+.wrangler/
 .vscode/*
 !.vscode/extensions.json

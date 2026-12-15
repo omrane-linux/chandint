@@ -52,12 +52,12 @@ When `VITE_WEB3FORMS_ACCESS_KEY` is not set, submitting the form prepares the fo
 Build command: `npm run build`
 Output directory: `dist`
 
-### Vercel / Netlify / Cloudflare Pages
+### Cloudflare Workers / Vercel / Netlify
 
-Ensure SPA fallback rewrites are configured so direct visits to `/our-products`, `/export-markets`, etc. serve `index.html`:
+SPA fallback and legacy `/home` redirects are configured per platform:
 
-- **Vercel**: Add `vercel.json` with `{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }` (included).
-- **Netlify**: `public/_redirects` with `/* /index.html 200` (included).
-- **Cloudflare Pages**: Handles SPA fallback automatically when no `404.html` overrides root, or uses `_redirects`.
+- **Cloudflare Workers (`npx wrangler deploy`)**: Configured via `wrangler.jsonc` (`build.command: "npm run build"`, `assets.directory: "./dist"`, `assets.not_found_handling: "single-page-application"`) and `public/_redirects` (`/home / 301`).
+- **Vercel**: Configured via `vercel.json`.
+- **Netlify**: Configured via `netlify.toml`.
 
 Update `SITE_CONFIG.siteUrl` in `src/constants/site.ts`, `public/sitemap.xml`, and `public/robots.txt` once the production custom domain is finalized.
