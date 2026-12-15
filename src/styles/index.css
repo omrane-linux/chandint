@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F7F6F3;
+  --surface: #FFFFFF;
+  --surface-2: #EFEDE8;
+  --ink: #0B1412;
+  --muted: #5A6663;
+  --line: #DAD7CF;
+  --primary: #0E5C4A;
+  --primary-ink: #FFFFFF;
+  --accent: #E8A33D;
+  --accent-ink: #0B1412;
+
+  /* Persistent dark-band surface tokens for hero & key showcase sections */
+  --dark-bg: #0A0F0E;
+  --dark-surface: #111917;
+  --dark-surface-2: #18211F;
+  --dark-ink: #F2F4F1;
+  --dark-muted: #8E9A96;
+  --dark-line: #22302D;
+  --dark-primary: #2FD1A0;
+  --dark-primary-ink: #0A0F0E;
+  --dark-accent: #F2B552;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --bg: #0A0F0E;
+  --surface: #111917;
+  --surface-2: #18211F;
+  --ink: #F2F4F1;
+  --muted: #8E9A96;
+  --line: #22302D;
+  --primary: #2FD1A0;
+  --primary-ink: #0A0F0E;
+  --accent: #F2B552;
+  --accent-ink: #0A0F0E;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Geist Variable', 'Geist', sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Geist Variable', 'Geist', sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(14, 92, 74, 0.14);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  select {
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+}
+
+.font-mono-tech {
+  font-family: 'Geist Mono Variable', 'Geist Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-serif-accent {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.tabular-nums-tech {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark anchor band used on Hero, Interactive Route Map, and Closing CTA */
+.dark-band {
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --surface-2: var(--dark-surface-2);
+  --ink: var(--dark-ink);
+  --muted: var(--dark-muted);
+  --line: var(--dark-line);
+  --primary: var(--dark-primary);
+  --primary-ink: var(--dark-primary-ink);
+  --accent: var(--dark-accent);
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* 2.5% subtle grain texture overlay isolated on fixed pointer-events-none layer */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hairline inner highlight for bento & architectural panels */
+.panel-hairline {
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.dark-band .panel-hairline {
+  border: 1px solid var(--dark-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Marquee fallback & smooth infinite scroll */
+@keyframes trade-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-trade-marquee {
+  animation: trade-marquee 34s linear infinite;
+}
+
+.group:hover .animate-trade-marquee,
+.animate-trade-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-trade-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+}

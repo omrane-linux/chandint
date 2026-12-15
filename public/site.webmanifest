@@ -1,0 +1,16 @@
+{
+  "name": "Chandan International",
+  "short_name": "Chandan Intl",
+  "description": "Import, Export & Global Trade from Wardha, Maharashtra, India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0F0E",
+  "theme_color": "#0A0F0E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

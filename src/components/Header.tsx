@@ -1,0 +1,263 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { AnimatePresence, m } from 'framer-motion';
+import { Menu, MessageCircle, Moon, Sun, X } from 'lucide-react';
+import { NAV_ITEMS, SITE_CONFIG } from '../constants/site';
+import type { ThemeMode } from '../hooks/useTheme';
+import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference';
+
+interface HeaderProps {
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+}
+
+export function Header({ theme, onToggleTheme }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const { pathname } = useLocation();
+  const reduced = useReducedMotionPreference();
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (drawerOpen) {
+      wasOpenRef.current = true;
+      closeButtonRef.current?.focus();
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          setDrawerOpen(false);
+          return;
+        }
+        if (e.key === 'Tab' && drawerRef.current) {
+          const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          );
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+      document.addEventListener('keydown', onKeyDown);
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.removeEventListener('keydown', onKeyDown);
+        document.body.style.overflow = '';
+      };
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [drawerOpen]);
+
+  const ThemeIcon = theme === 'dark' ? Sun : Moon;
+  const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+
+  return (
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-[10px] focus:bg-[var(--accent)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[#0B1412]"
+      >
+        Skip to main content
+      </a>
+
+      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 pointer-events-none">
+        <div
+          className={`pointer-events-auto mx-auto flex max-w-[1220px] items-center justify-between gap-2 rounded-full border px-3 py-1.5 transition-[background-color,border-color,box-shadow] duration-300 ${
+            scrolled
+              ? 'border-[var(--dark-line)] bg-[#0A0F0E]/95 text-[#F2F4F1] backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.22)]'
+              : 'border-white/12 bg-[#0A0F0E]/76 text-[#F2F4F1] backdrop-blur-sm'
+          }`}
+        >
+          {/* Wordmark */}
+          <Link
+            to="/"
+            viewTransition
+            className="inline-flex min-h-11 items-center gap-2.5 rounded-full px-2.5 text-sm font-medium tracking-[-0.02em] text-[#F2F4F1] whitespace-nowrap"
+          >
+            <span
+              aria-hidden="true"
+              className="grid size-6 shrink-0 place-items-center rounded-full border border-[#2FD1A0]/40 bg-[#111917]"
+            >
+              <span className="size-2 rounded-full bg-[#2FD1A0]" />
+            </span>
+            <span translate="no">Chandan International</span>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5">
+            {NAV_ITEMS.filter((item) => item.to !== '/').map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                viewTransition
+                className={({ isActive }) =>
+                  `inline-flex min-h-11 items-center rounded-full px-3 text-[0.8125rem] font-medium whitespace-nowrap transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-white/12 text-[#2FD1A0]'
+                      : 'text-[#C8D0CD] hover:text-[#F2F4F1] hover:bg-white/6'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Right Controls */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="inline-flex size-11 items-center justify-center rounded-full border border-white/12 text-[#C8D0CD] transition-colors hover:border-[#2FD1A0]/50 hover:text-[#F2F4F1]"
+            >
+              <ThemeIcon aria-hidden="true" className="size-4" strokeWidth={1.75} />
+            </button>
+
+            <a
+              href={SITE_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2FD1A0] px-4 text-[0.8125rem] font-medium text-[#0A0F0E] whitespace-nowrap transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
+            >
+              <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              <span>WhatsApp</span>
+            </a>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-nav-drawer"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-white/14 text-[#F2F4F1] lg:hidden hover:border-[#2FD1A0]/60"
+            >
+              <Menu aria-hidden="true" className="size-5" strokeWidth={1.75} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <m.div
+            ref={drawerRef}
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            initial={reduced ? { opacity: 1 } : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto overscroll-contain bg-[#0A0F0E] px-6 py-6 text-[#F2F4F1] lg:hidden"
+          >
+            <div className="flex items-center justify-between border-b border-[#22302D] pb-4">
+              <Link
+                to="/"
+                onClick={() => setDrawerOpen(false)}
+                className="inline-flex min-h-11 items-center gap-2.5 text-base font-medium"
+              >
+                <span className="size-2.5 rounded-full bg-[#2FD1A0]" aria-hidden="true" />
+                <span translate="no">Chandan International</span>
+              </Link>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-[#22302D] text-[#F2F4F1]"
+              >
+                <X aria-hidden="true" className="size-5" strokeWidth={1.75} />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile navigation" className="my-8 flex flex-col gap-1">
+              {NAV_ITEMS.map((item, idx) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setDrawerOpen(false)}
+                  className={({ isActive }) =>
+                    `flex min-h-12 items-center justify-between border-b border-[#18211F] py-3 text-xl font-medium tracking-[-0.02em] transition-colors ${
+                      isActive ? 'text-[#2FD1A0]' : 'text-[#F2F4F1] hover:text-[#2FD1A0]'
+                    }`
+                  }
+                >
+                  <span>{item.label}</span>
+                  <span className="font-mono-tech text-[#8E9A96]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="space-y-4 border-t border-[#22302D] pt-6">
+              <p className="font-mono-tech text-[#8E9A96]">
+                {SITE_CONFIG.location} · {SITE_CONFIG.coordinates.label}
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[11px] bg-[#2FD1A0] px-5 py-3 text-sm font-medium text-[#0A0F0E]"
+                >
+                  <MessageCircle aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                  <span>WhatsApp {SITE_CONFIG.phoneDisplay}</span>
+                </a>
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="inline-flex min-h-12 flex-1 items-center justify-center rounded-[11px] border border-[#22302D] px-5 py-3 text-sm font-medium text-[#F2F4F1]"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+              </div>
+            </div>
+          </m.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile-only floating WhatsApp action (< 640px where top bar hides WhatsApp pill) */}
+      <div className="fixed right-4 bottom-4 z-40 sm:hidden pb-[env(safe-area-inset-bottom)]">
+        <a
+          href={SITE_CONFIG.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Enquire on WhatsApp"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#2FD1A0]/40 bg-[#0E5C4A] px-4 py-3 text-sm font-medium text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-transform active:scale-[0.97]"
+        >
+          <MessageCircle aria-hidden="true" className="size-4 text-[#2FD1A0]" strokeWidth={1.75} />
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </>
+  );
+}
